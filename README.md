@@ -1,80 +1,99 @@
-# Ferramentas CSV
+# Ferramentas de Manipulação de CSV
 
-Este repositório contém um conjunto de scripts em Python para automatizar tarefas comuns de manipulação de arquivos CSV, como a remoção de dados sensíveis e a separação de dados por campus.
+Este projeto é uma aplicação de terminal (TUI - Text-User Interface) com um menu interativo, construída em Python, para automatizar tarefas comuns de manipulação de arquivos CSV. A ferramenta consolida várias funcionalidades em uma interface amigável e fácil de usar.
 
-## Scripts Disponíveis
+## Funcionalidades
 
-1.  **`remover_colunas.py`**: Uma ferramenta dedicada a "limpar" um arquivo CSV. Ela identifica colunas com dados pessoais ou sensíveis, permite que o usuário escolha quais remover e salva um novo arquivo sem essas colunas.
-2.  **`separar_csv_por_campus_com_remocao.py`**: A versão mais completa. Primeiro, executa o processo de limpeza para remover colunas indesejadas e, em seguida, utiliza os dados já limpos para separar o arquivo em múltiplos CSVs, um para cada campus.
-3.  **`separar_csv_por_campus.py` (Original)**: O script original que apenas separa um arquivo CSV por campus, sem a etapa de remoção de colunas.
+A aplicação oferece um menu principal com as seguintes opções:
+
+1.  **Apenas Remover Colunas Sensíveis**: Lê um arquivo CSV, permite ao usuário remover colunas com dados sensíveis (de forma automática ou manual) e salva o resultado em um novo arquivo.
+2.  **Remover Colunas E Separar por Campus**: Um fluxo de trabalho completo que primeiro limpa o CSV removendo colunas e, em seguida, separa os dados já limpos em múltiplos arquivos, um para cada campus.
+3.  **Apenas Separar por Campus (Versão Original)**: Executa a tarefa original de separar um CSV por campus sem a etapa de limpeza de dados.
 
 ## Requisitos
 
 -   **Python 3.x**
--   Nenhuma biblioteca externa é necessária. Todos os scripts usam apenas módulos padrão do Python.
+-   Bibliotecas Externas:
+    - `rich`: Para a criação de painéis e textos estilizados na interface.
+    - `questionary`: Para a criação dos menus interativos.
+
+## Instalação e Configuração
+
+Para rodar esta aplicação, você precisa configurar um ambiente virtual e instalar as dependências. Siga os passos abaixo:
+
+---
+
+### 1. Clone ou Baixe o Repositório
+
+Primeiro, obtenha os arquivos do projeto. Se você tem Git, pode clonar o repositório:
+
+```bash
+git clone <URL_DO_SEU_REPOSITORIO>
+cd <NOME_DA_PASTA_DO_PROJETO>
+```
+---
+
+### 2. Crie e Ative o Ambiente Virtual (`venv`)
+
+É uma boa prática usar um ambiente virtual para isolar as dependências do projeto. Na pasta principal do projeto, execute:
+
+```bash
+python -m venv .venv
+```
+
+Em seguida, ative o ambiente. O comando varia conforme o seu sistema operacional:
+
+- No Windows (PowerShell ou CMD):
+```bash
+.venv\Scripts\activate
+```
+
+- No macOS ou Linux:
+```bash
+source .venv/bin/activate
+```
+
+O nome (.venv) aparecerá no início do seu prompt do terminal, indicando que o ambiente está ativo.
+
+---
+
+### 3. Instale as Dependências
+
+Com o ambiente ativo, instale todas as bibliotecas necessárias usando o arquivo `requirements.txt`:
+
+```bash
+pip install -r requirements.txt
+```
+
 
 ## Como Usar
 
-Primeiro, navegue até a pasta onde os scripts foram salvos usando o seu terminal ou prompt de comando.
+Com o ambiente configurado e as dependências instaladas, usar a ferramenta é muito simples.
 
----
+1. Ative o Ambiente Virtual (se não estiver ativo)
 
-### 1. Ferramenta para Remover Colunas (`remover_colunas.py`)
-
-Use este script quando seu único objetivo for limpar um arquivo CSV de dados sensíveis.
-
-**Execute o script:**
 ```bash
-python remover_colunas.py
+.venv\Scripts\activate
 ```
 
-### Siga as instruções:
+2. Execute a Aplicação Principal
 
-1. O programa pedirá para você informar o caminho do arquivo CSV que deseja limpar.
-
-2. Ele irá procurar por colunas que pareçam conter dados sensíveis (CPF, Endereço, etc.) e perguntará se você deseja remover todas as que foram encontradas.
-
-3. Se você responder *NÃO (N)* ou se nenhuma coluna for encontrada automaticamente, o programa oferecerá um modo de seleção manual, onde você poderá digitar os números de quaisquer colunas que deseje remover.
-
-- Pronto! Um novo arquivo com o sufixo _colunas_removidas.csv será criado na mesma pasta, contendo os dados sem as colunas que você removeu.
-
----
-
-### 2. Ferramenta para Remover Colunas E Separar por Campus (`separar_csv_por_campus_com_remocao.py`)
-
-Use este script para realizar o processo completo de limpeza e separação em uma única execução.
-
-**Execute o script:**
 ```bash
-python separar_csv_por_campus_com_remocao.py
+python main.py
 ```
 
-### Siga as instruções:
+3. Siga as Instruções na Tela
 
-1. Informe o caminho do arquivo CSV principal.
-
-2. *Etapa de Remoção*: O script primeiro realizará o processo de remoção de colunas, exatamente como a ferramenta anterior (com detecção automática e seleção manual).
-
-3. *Etapa de Separação*: Após a limpeza, o script mostrará a lista de colunas restantes. Digite os números das colunas que contêm os nomes dos campi, separados por vírgula (ex: 3,4).
-
-- Pronto! Os arquivos CSV, um para cada campus, serão criados na mesma pasta. Esses arquivos já estarão limpos, sem as colunas que você removeu na primeira etapa.
-
----
-
-### 3. Ferramenta para Separar por Campus (`separar_csv_por_campus.py`)
-
-Use este script se você não precisa remover colunas e deseja apenas separar o arquivo por campus.
-
-**Execute o script:**
-```bash
-python separar_csv_por_campus.py
-```
-
-### Siga as instruções:
-
-1. O programa pedirá para você informar o caminho do arquivo CSV. Você pode arrastar o arquivo para a janela do terminal ou colar o caminho completo.
-
-2. Em seguida, ele mostrará uma lista numerada de todas as colunas do arquivo. Digite os números das colunas que contêm os nomes dos campi, separados por vírgula (ex: 3,4).
+- O menu principal aparecerá. Use as setas do teclado para navegar entre as opções e pressione `Enter` para selecionar.
+- Cada opção irá guiá-lo através dos passos necessários, como selecionar arquivos e colunas.
+- Para sair da aplicação, escolha a opção **"Sair"** no menu.
 
 
-- Pronto! Os arquivos CSV separados serão criados na mesma pasta.
+## Estrutura dos Arquivos
+
+- `main.py`: O ponto de entrada da aplicação. Contém o código da interface de menu que chama as outras funcionalidades.
+- `remover_colunas.py`: Módulo com a lógica para remover colunas de um CSV.
+- `separar_csv_por_campus_com_remocao.py`: Módulo que combina a remoção e a separação.
+- `separar_campus.py`: Módulo com a lógica original para apenas separar por campus.
+- `requirements.txt`: Lista as dependências do projeto para fácil instalação.
+- `.gitignore`: Configurado para ignorar a pasta do ambiente virtual (.venv), que não deve ser versionada.
